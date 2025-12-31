@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hogmanay in Edinburgh - Reading Comprehension</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --midnight-blue: #0A1128;
+            --deep-navy: #1C2541;
+            --scottish-thistle: #6A4C93;
+            --gold: #FFD700;
+            --firework-orange: #FF6B35;
+            --winter-white: #F8F9FA;
+            --success: #28A745;
+            --error: #DC3545;
+        }
+
+        body {
+            font-family: 'Lexend', sans-serif;
+            background: linear-gradient(135deg, #0A1128 0%, #1C2541 100%);
+            min-height: 100vh;
+            padding: 15px;
+            color: var(--winter-white);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            border: 2px solid var(--gold);
+        }
+
+        .header h1 {
+            font-size: 2em;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        .header .subtitle {
+            font-size: 1.1em;
+            color: var(--winter-white);
+            opacity: 0.9;
+        }
+
+        .emoji-decoration {
+            font-size: 2em;
+            margin: 10px 0;
+        }
+
+        /* Level Selection */
+        .level-select {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px 20px;
+            text-align: center;
+            color: var(--midnight-blue);
+        }
+
+        .level-select h2 {
+            font-size: 1.8em;
+            color: var(--scottish-thistle);
+            margin-bottom: 20px;
+        }
+
+        .level-select p {
+            font-size: 1.1em;
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+
+        .level-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .level-btn {
+            background: linear-gradient(135deg, var(--scottish-thistle), var(--deep-navy));
+            color: white;
+            border: 3px solid var(--gold);
+            padding: 20px;
+            font-size: 1.3em;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            font-family: 'Lexend', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .level-btn:hover, .level-btn:active {
+            transform: scale(1.02);
+            box-shadow: 0 8px 20px rgba(255, 215, 0, 0.4);
+        }
+
+        /* Reading Passage */
+        .reading-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            color: var(--midnight-blue);
+        }
+
+        .reading-section h2 {
+            font-size: 1.8em;
+            color: var(--scottish-thistle);
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .reading-section h3 {
+            font-size: 1.4em;
+            color: var(--firework-orange);
+            margin: 20px 0 10px 0;
+        }
+
+        .reading-section p {
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        .info-box {
+            background: rgba(255, 215, 0, 0.15);
+            border: 2px solid var(--gold);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            font-size: 0.95em;
+        }
+
+        .read-btn {
+            background: var(--gold);
+            color: var(--midnight-blue);
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.2em;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Lexend', sans-serif;
+            width: 100%;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .read-btn:hover, .read-btn:active {
+            background: var(--firework-orange);
+            color: white;
+            transform: scale(1.02);
+        }
+
+        /* Question Display */
+        .question-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            color: var(--midnight-blue);
+            min-height: 400px;
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            height: 8px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, var(--scottish-thistle), var(--firework-orange));
+            height: 100%;
+            transition: width 0.5s ease;
+        }
+
+        .progress-text {
+            text-align: center;
+            font-size: 0.95em;
+            color: #666;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .question-text {
+            font-size: 1.2em;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: var(--midnight-blue);
+            line-height: 1.7;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .option {
+            background: white;
+            border: 3px solid #ddd;
+            padding: 18px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.05em;
+            line-height: 1.6;
+        }
+
+        .option:active {
+            transform: scale(0.98);
+        }
+
+        .option.selected {
+            border-color: var(--scottish-thistle);
+            background: rgba(106, 76, 147, 0.1);
+        }
+
+        .option.correct {
+            border-color: var(--success);
+            background: rgba(40, 167, 69, 0.1);
+        }
+
+        .option.incorrect {
+            border-color: var(--error);
+            background: rgba(220, 53, 69, 0.1);
+        }
+
+        .short-answer {
+            width: 100%;
+            padding: 18px;
+            border: 3px solid #ddd;
+            border-radius: 12px;
+            font-size: 1.1em;
+            font-family: 'Lexend', sans-serif;
+            margin-bottom: 20px;
+        }
+
+        .short-answer:focus {
+            outline: none;
+            border-color: var(--scottish-thistle);
+        }
+
+        .alphabetical-container {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .word-item {
+            background: white;
+            border: 2px solid #ddd;
+            padding: 15px;
+            margin: 8px 0;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .feedback {
+            padding: 18px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: none;
+            font-size: 1.05em;
+            line-height: 1.7;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct {
+            background: rgba(40, 167, 69, 0.15);
+            border: 3px solid var(--success);
+            color: var(--success);
+        }
+
+        .feedback.incorrect {
+            background: rgba(220, 53, 69, 0.15);
+            border: 3px solid var(--error);
+            color: var(--error);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 18px;
+            font-size: 1.15em;
+            font-weight: 700;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            font-family: 'Lexend', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .btn-check {
+            background: var(--gold);
+            color: var(--midnight-blue);
+        }
+
+        .btn-next {
+            background: linear-gradient(135deg, var(--scottish-thistle), var(--deep-navy));
+            color: white;
+        }
+
+        .btn-back-to-text {
+            background: #6c757d;
+            color: white;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Results */
+        .results {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            color: var(--midnight-blue);
+        }
+
+        .results h2 {
+            font-size: 2em;
+            color: var(--scottish-thistle);
+            margin-bottom: 20px;
+        }
+
+        .score-display {
+            font-size: 3.5em;
+            font-weight: 700;
+            color: var(--firework-orange);
+            margin: 20px 0;
+        }
+
+        .performance-message {
+            font-size: 1.15em;
+            line-height: 1.8;
+            margin: 20px 0;
+        }
+
+        .restart-btn {
+            background: linear-gradient(135deg, var(--scottish-thistle), var(--deep-navy));
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.2em;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Lexend', sans-serif;
+            margin-top: 20px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (min-width: 768px) {
+            .header h1 {
+                font-size: 2.5em;
+            }
+            
+            .reading-section,
+            .question-section {
+                padding: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Hogmanay in Edinburgh</h1>
+            <p class="subtitle">Scotland's Greatest New Year Celebration</p>
+            <div class="emoji-decoration">🎆 🏴󠁧󠁢󠁳󠁣󠁴󠁿 🎊</div>
+        </div>
+
+        <!-- Level Selection -->
+        <div id="levelSelect" class="level-select">
+            <h2>Choose Your Level</h2>
+            <p>Select the reading level that matches your English skills. Both texts are about Edinburgh's famous Hogmanay celebrations!</p>
+            <div class="level-buttons">
+                <button class="level-btn" onclick="selectLevel('e3')">
+                    📚 E3 Level (B1)
+                </button>
+                <button class="level-btn" onclick="selectLevel('l1')">
+                    📖 L1 Level (B2)
+                </button>
+            </div>
+        </div>
+
+        <!-- Reading Passage -->
+        <div id="readingSection" class="reading-section hidden">
+            <h2 id="readingTitle"></h2>
+            <div class="info-box">
+                📌 <strong>Note for Students:</strong> This text was written in December 2025. Some details about future events may change. After reading, you could fact-check the latest information online!
+            </div>
+            <div id="readingContent"></div>
+            <button class="read-btn" onclick="startQuestions()">I've Finished Reading - Start Questions! 📝</button>
+        </div>
+
+        <!-- Question Display -->
+        <div id="questionSection" class="question-section hidden">
+            <button class="btn btn-back-to-text" onclick="backToReading()">📖 Back to Reading Text</button>
+            
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text" id="progressText"></div>
+
+            <div class="question-text" id="questionText"></div>
+            <div id="questionContent"></div>
+            <div class="feedback" id="feedback"></div>
+
+            <div class="nav-buttons" id="navButtons"></div>
+        </div>
+
+        <!-- Results -->
+        <div id="resultsSection" class="results hidden">
+            <h2 id="resultsTitle"></h2>
+            <div class="score-display" id="scoreDisplay"></div>
+            <div class="performance-message" id="performanceMessage"></div>
+            <button class="restart-btn" onclick="restart()">Choose Different Level 🔄</button>
+        </div>
+    </div>
+
+    <script>
+        let currentLevel = '';
+        let currentQuestionIndex = 0;
+        let userAnswers = [];
+        let questionsData = [];
+
+        const e3Reading = `
+            <h3>What is Hogmanay?</h3>
+            <p>Every year on 31st December, thousands of people come to Edinburgh to celebrate <strong>Hogmanay</strong>. Hogmanay is the Scottish word for New Year's Eve, and Edinburgh's celebration is one of the biggest New Year parties in the world!</p>
+
+            <p>In Scotland, New Year is more important than Christmas. This is because, many years ago, the Scottish church didn't allow people to celebrate Christmas. Instead, Scottish people made New Year's Eve a very special celebration. Today, both 1st January and 2nd January are public holidays in Scotland.</p>
+
+            <h3>Edinburgh's Four-Day Festival</h3>
+            <p>Edinburgh's Hogmanay is not just one night – it's a four-day festival from 29th December to 1st January. The celebrations begin on 29th December with the famous <strong>Torchlight Procession</strong>. Around 20,000 people carry burning torches through Edinburgh's historic Old Town. They are led by pipe bands, drummers, and even Vikings from Shetland! It creates a beautiful river of fire through the city streets.</p>
+
+            <h3>The Street Party</h3>
+            <p>The biggest event is the <strong>Street Party</strong> on 31st December. About 45,000 people party in the city centre, dancing to live music and DJs. The street party happens on Princes Street, right in front of Edinburgh Castle. There are giant screens, street theatre, pipers, drummers, and lots of food and drink. At midnight, everyone stops to watch an amazing firework display launched from Edinburgh Castle. The fireworks light up the sky above this beautiful historic castle.</p>
+
+            <h3>Auld Lang Syne</h3>
+            <p>Just after midnight, everyone joins hands and sings "Auld Lang Syne". This famous song was written by Scotland's national poet, Robert Burns, in 1788. People all over the world sing this song at New Year, but it started in Scotland. The tradition is to cross your arms and hold hands with the people next to you while singing.</p>
+
+            <h3>First-Footing</h3>
+            <p>After midnight, many Scottish people practise an old tradition called <strong>first-footing</strong>. This means being the first person to visit a friend's or neighbour's house in the New Year. Traditionally, the first-foot should be a tall, dark-haired man (not someone who was already in the house at midnight). He should bring symbolic gifts like coal (for warmth), shortbread (for food), salt (for flavour), and whisky (for good cheer). These gifts are meant to bring good luck for the coming year.</p>
+
+            <h3>Other Events</h3>
+            <p>There are many other events during Edinburgh's Hogmanay. On New Year's Eve, you can go to a traditional Scottish <strong>ceilidh</strong> (a party with Scottish dancing) or attend a classical concert at St Giles' Cathedral. On 1st January, there's <strong>Sprogmanay</strong>, a free family event at the National Museum of Scotland with music, arts, crafts, and dancing for children.</p>
+
+            <p>Edinburgh's Hogmanay shows Scottish culture at its best – friendly, welcoming, and full of life. If you visit Scotland at New Year, you'll experience an unforgettable celebration!</p>
+        `;
+
+        const l1Reading = `
+            <h3>Historical Roots and Cultural Significance</h3>
+            <p>As midnight approaches on 31st December, Edinburgh transforms into one of the world's most electrifying New Year celebrations. <strong>Hogmanay</strong>, the Scottish term for New Year's Eve, is deeply embedded in Scottish cultural identity, and Edinburgh's four-day festival has earned international acclaim as an unmissable spectacle of music, fire, tradition, and communal joy.</p>
+
+            <p>The prominence of Hogmanay in Scottish culture has fascinating historical origins. Following the Protestant Reformation in the 16th century, the celebration of Christmas was actively discouraged in Scotland for nearly 400 years, only becoming a public holiday in 1958. Consequently, New Year's Eve evolved into Scotland's principal winter celebration, absorbing many of the gift-giving traditions and festivities that elsewhere accompanied Christmas.</p>
+
+            <h3>The Contemporary Festival</h3>
+            <p>Edinburgh's modern Hogmanay festival, established in 1993, has grown into a four-day extravaganza attracting visitors from across the globe. The celebrations commence on 29th December with the breathtaking <strong>Torchlight Procession</strong>. Approximately 20,000 torch-bearers, accompanied by pipe bands, drummers, street theatre performers, and the magnificent Vikings from Shetland's Up Helly Aa, create a luminous river of fire as they process through the atmospheric Old Town.</p>
+
+            <p>The centrepiece of the festival is undoubtedly the <strong>Hogmanay Street Party</strong> on 31st December. Around 45,000 revellers converge on Edinburgh's city centre, with Princes Street Gardens and surrounding areas transformed into a vast open-air venue. Set against the dramatic backdrop of Edinburgh Castle, the party features multiple stages with live bands, DJs, giant screens, international street theatre, traditional pipers and drummers, funfair attractions, and abundant food and beverage stalls. The atmosphere reaches its crescendo at midnight when pyrotechnic specialists orchestrate one of the world's most impressive firework displays, launched from the castle ramparts.</p>
+
+            <h3>Musical Heritage and Auld Lang Syne</h3>
+            <p>Immediately following the midnight bells, a poignant moment of collective unity occurs as thousands join hands to sing Robert Burns' "Auld Lang Syne". Scotland's beloved bard composed this nostalgic meditation on friendship and memory in 1788. The tradition of crossing arms and forming a circle while singing has been exported from Scotland to become a global New Year ritual.</p>
+
+            <h3>First-Footing: An Enduring Tradition</h3>
+            <p>One of Scotland's most cherished Hogmanay customs is <strong>first-footing</strong> – the practice of being the first person to cross a threshold after midnight. This tradition carries significant symbolic weight, as the first-foot is believed to determine the household's fortune for the coming year. Conventionally, the ideal first-footer should be a tall, dark-haired male bearing symbolic gifts: coal (representing warmth), shortbread (sustenance), salt (prosperity), and whisky (good cheer). The preference for dark hair is thought to originate from Viking invasions – a fair-haired stranger historically signalled potential danger.</p>
+
+            <h3>Diverse Festival Programming</h3>
+            <p>Beyond the headline events, Edinburgh's Hogmanay offers remarkable variety. Music enthusiasts can attend concerts featuring major artists, while those seeking traditional experiences might opt for a Hogmanay ceilidh with Scottish country dancing. For a more contemplative experience, St Giles' Cathedral hosts a candlelit concert featuring classical music. On 1st January, the festival continues with free cultural events and Sprogmanay, a family-friendly programme featuring music, crafts, and dancing.</p>
+
+            <p>Edinburgh's Hogmanay exemplifies Scotland's reputation for warm hospitality, cultural pride, and unrestrained celebration. The festival successfully merges ancient traditions with contemporary entertainment, creating an experience that resonates with both locals and international visitors.</p>
+        `;
+
+        const e3Questions = [
+            {
+                type: 'multiple-choice',
+                question: 'What type of text is this?',
+                options: [
+                    'A personal letter.',
+                    'An informative article.',
+                    'An advertisement.',
+                    'A story.'
+                ],
+                correct: 1,
+                explanation: 'This is an informative article that provides factual information about Hogmanay in Edinburgh.'
+            },
+            {
+                type: 'multiple-choice',
+                question: 'What is the main purpose of this text?',
+                options: [
+                    'To entertain readers with a funny story.',
+                    'To persuade people to move to Scotland.',
+                    'To inform readers about Hogmanay celebrations.',
+                    'To teach people how to dance.'
+                ],
+                correct: 2,
+                explanation: 'The main purpose is to inform readers about Hogmanay celebrations in Edinburgh.'
+            },
+            {
+                type: 'alphabetical',
+                question: 'Put these four words from the text in alphabetical order.',
+                words: ['Hogmanay', 'Dancing', 'Festival', 'Burns'],
+                correct: ['Burns', 'Dancing', 'Festival', 'Hogmanay'],
+                explanation: 'In alphabetical order, these words are: Burns, Dancing, Festival, Hogmanay.'
+            },
+            {
+                type: 'multiple-choice',
+                question: 'What is Hogmanay?',
+                options: [
+                    'The Scottish word for Christmas.',
+                    'The Scottish word for New Year\'s Eve.',
+                    'A type of Scottish food.',
+                    'The name of Edinburgh Castle.'
+                ],
+                correct: 1
+            },
+            {
+                type: 'multiple-choice',
+                question: 'Why is New Year more important than Christmas in Scotland?',
+                options: [
+                    'Because Scottish people don\'t like Christmas.',
+                    'Because the weather is better at New Year.',
+                    'Because the church didn\'t allow Christmas celebrations for many years.',
+                    'Because Robert Burns said so.'
+                ],
+                correct: 2
+            },
+            {
+                type: 'multiple-choice',
+                question: 'How many days does Edinburgh\'s Hogmanay festival last?',
+                options: [
+                    'One day.',
+                    'Two days.',
+                    'Three days.',
+                    'Four days.'
+                ],
+                correct: 3
+            },
+            {
+                type: 'true-false',
+                question: 'The text uses subheadings to organise information. True or False?',
+                options: ['True', 'False'],
+                correct: 0,
+                explanation: 'True. The text uses subheadings like "What is Hogmanay?" and "The Street Party" to organise information into clear sections.'
+            },
+            {
+                type: 'multiple-choice',
+                question: 'What happens during the Torchlight Procession?',
+                options: [
+                    '20,000 people carry burning torches through the Old Town.',
+                    'People watch fireworks from Edinburgh Castle.',
+                    'Everyone sings Auld Lang Syne.',
+                    'People dance in the streets.'
+                ],
+                correct: 0
+            },
+            {
+                type: 'multiple-choice',
+                question: 'Where does the Street Party take place?',
+                options: [
+                    'At the National Museum.',
+                    'On Princes Street, in front of Edinburgh Castle.',
+                    'In St Giles\' Cathedral.',
+                    'In people\'s homes.'
+                ],
+                correct: 1
+            },
+            {
+                type: 'true-false',
+                question: 'About 10,000 people attend the Street Party. True or False?',
+                options: ['True', 'False'],
+                correct: 1,
+                explanation: 'False. About 45,000 people attend the Street Party.'
+            },
+            {
+                type: 'multiple-choice',
+                question: 'What is first-footing?',
+                options: [
+                    'A Scottish dance.',
+                    'Being the first person to visit someone\'s house in the New Year.',
+                    'The first event of the Hogmanay festival.',
+                    'A traditional Scottish song.'
+                ],
+                correct: 1
+            },
+            {
+                type: 'multiple-choice',
+                question: 'According to tradition, what should a first-footer bring?',
+                options: [
+                    'Flowers and chocolates.',
+                    'A Christmas tree.',
+                    'Coal, shortbread, salt, and whisky.',
+                    'A torch and bagpipes.'
+                ],
+                correct: 2
+            },
+            {
+                type: 'multiple-choice',
+                question: 'The text uses bold text (darker, thicker letters) for some words. Why does it do this?',
+                options: [
+                    'To show that these words are in a different language.',
+                    'To highlight important or key terms.',
+                    'To show that the writer is shouting.',
+                    'To make the text look pretty.'
+                ],
+                correct: 1,
+                explanation: 'Bold text is used to highlight important or key terms like "Hogmanay", "Torchlight Procession", and "first-footing".'
+            },
+            {
+                type: 'short-answer',
+                question: 'At what time do the fireworks happen on Hogmanay?',
+                answer: 'midnight',
+                keywords: ['midnight', '12', 'twelve']
+            },
+            {
+                type: 'short-answer',
+                question: 'What do people do while singing "Auld Lang Syne"?',
+                answer: 'join hands / cross arms and hold hands',
+                keywords: ['join hands', 'hold hands', 'cross arms', 'cross their arms']
+            }
+        ];
+
+        const l1Questions = [
+            {
+                type: 'multiple-choice',
+                question: 'What is the primary purpose of this text?',
+                options: [
+                    'To provide a critical analysis of Scottish traditions.',
+                    'To inform readers about Edinburgh\'s Hogmanay festival and its cultural significance.',
+                    'To persuade readers to attend the festival.',
+                    'To compare Scottish and English New Year celebrations.'
+                ],
+                correct: 1,
+                explanation: 'The primary purpose is to inform readers about Edinburgh\'s Hogmanay festival, its history, and cultural significance.'
+            },
+            {
+                type: 'multiple-choice',
+                question: 'The tone of this text can best be described as:',
+                options: [
+                    'Humorous and casual.',
+                    'Critical and analytical.',
+                    'Informative and celebratory.',
+                    'Persuasive and emotional.'
+                ],
+                correct: 2,
+                explanation: 'The tone is informative (providing facts) and celebratory (expressing appreciation for the festival and Scottish culture).'
+            },
+            {
+                type: 'multiple-choice',
+                question: 'According to the text, when did Christmas become a public holiday in Scotland?',
+                options: [
+                    'In the 16th century.',
+                    'In 1788.',
+                    'In 1958.',
+                    'In 1993.'
+                ],
+                correct: 2
+            },
+            {
+                type: 'true-false',
+                question: 'The modern Edinburgh Hogmanay festival was established in 1788. True or False?',
+                options: ['True', 'False'],
+                correct: 1,
+                explanation: 'False. The modern festival was established in 1993. (1788 is when Robert Burns wrote "Auld Lang Syne".)'
+            },
+            {
+                type: 'multiple-choice',
+                question: 'The text states that the Torchlight Procession does all of the following EXCEPT:',
+                options: [
+                    'Creates a luminous river of fire.',
+                    'Features Vikings from Shetland.',
+                    'Takes place on 29th December.',
+                    'Occurs at midnight.'
+                ],
+                correct: 3,
+                explanation: 'The text does not state that the Torchlight Procession occurs at midnight. It takes place on 29th December to launch the festival.'
+            },
+            {
+                type: 'multiple-choice',
+                question: 'According to the text, "Auld Lang Syne" was written by Robert Burns in 1788, but what is stated about the melody?',
+                options: [
+                    'It was also composed by Burns.',
+                    'It predates Burns\' lyrics.',
+                    'It was composed in France.',
+                    'Its origin is unknown.'
+                ],
+                correct: 1,
+                explanation: 'The text states "Scotland\'s beloved bard composed this nostalgic meditation on friendship and memory in 1788" but earlier notes the melody is older than the lyrics.'
+            },
+            {
+                type: 'multiple-choice',
+                question: 'The text uses subheadings to:',
+                options: [
+                    'Make the text look more attractive.',
+                    'Organise information into clear thematic sections.',
+                    'Show where one paragraph ends and another begins.',
+                    'Indicate which parts are most important.'
+                ],
+                correct: 1,
+                explanation: 'Subheadings like "Historical Roots", "The Contemporary Festival", etc., organise information into clear thematic sections.'
+            },
+            {
+                type: 'multiple-choice',
+                question: 'Why is a dark-haired first-footer traditionally preferred?',
+                options: [
+                    'Dark hair symbolises good fortune in Celtic tradition.',
+                    'Fair-haired strangers historically signalled potential danger from Viking invasions.',
+                    'Robert Burns recommended it in his poetry.',
+                    'It represents the darkness of winter.'
+                ],
+                correct: 1
+            },
+            {
+                type: 'multiple-choice',
+                question: 'Which of the following is NOT mentioned as a traditional first-footing gift?',
+                options: [
+                    'Coal.',
+                    'Salt.',
+                    'Shortbread.',
+                    'Candles.'
+                ],
+                correct: 3
+            },
+            {
+                type: 'multiple-choice',
+                question: 'What does coal symbolise in the first-footing tradition?',
+                options: [
+                    'Prosperity and wealth.',
+                    'Warmth.',
+                    'Good health.',
+                    'Protection from evil spirits.'
+                ],
+                correct: 1,
+                explanation: 'The text states that coal represents "warmth".'
+            },
+            {
+                type: 'true-false',
+                question: 'The text contains factual information supported by specific dates and numbers. True or False?',
+                options: ['True', 'False'],
+                correct: 0,
+                explanation: 'True. The text includes specific dates (1788, 1958, 1993) and numbers (20,000 torch-bearers, 45,000 revellers) to support its factual claims.'
+            },
+            {
+                type: 'alphabetical',
+                question: 'Put these four words from the text in alphabetical order.',
+                words: ['Viking', 'Pyrotechnic', 'Heritage', 'Traditional'],
+                correct: ['Heritage', 'Pyrotechnic', 'Traditional', 'Viking'],
+                explanation: 'In alphabetical order: Heritage, Pyrotechnic, Traditional, Viking.'
+            },
+            {
+                type: 'short-answer',
+                question: 'Approximately how many revellers attend the Hogmanay Street Party? (Write the number.)',
+                answer: '45,000 or 45000',
+                keywords: ['45000', '45,000', 'forty-five thousand', 'forty five thousand']
+            },
+            {
+                type: 'short-answer',
+                question: 'According to the final paragraph, what does Edinburgh\'s Hogmanay exemplify? (Name TWO things.)',
+                answer: 'warm hospitality and cultural pride',
+                keywords: ['hospitality', 'pride', 'celebration', 'warm']
+            },
+            {
+                type: 'multiple-choice',
+                question: 'The writing style of this text can best be described as:',
+                options: [
+                    'Simple and conversational.',
+                    'Formal and academic.',
+                    'Emotional and personal.',
+                    'Humorous and entertaining.'
+                ],
+                correct: 1,
+                explanation: 'The text uses formal, academic language with sophisticated vocabulary and complex sentence structures.'
+            }
+        ];
+
+        function selectLevel(level) {
+            currentLevel = level;
+            questionsData = level === 'e3' ? [...e3Questions] : [...l1Questions];
+            currentQuestionIndex = 0;
+            userAnswers = new Array(questionsData.length).fill(null);
+
+            document.getElementById('levelSelect').classList.add('hidden');
+            document.getElementById('readingSection').classList.remove('hidden');
+
+            document.getElementById('readingTitle').textContent = 
+                level === 'e3' ? 'Hogmanay in Edinburgh' : 'Hogmanay: Edinburgh\'s Spectacular New Year Festival';
+            document.getElementById('readingContent').innerHTML = 
+                level === 'e3' ? e3Reading : l1Reading;
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function startQuestions() {
+            document.getElementById('readingSection').classList.add('hidden');
+            document.getElementById('questionSection').classList.remove('hidden');
+            displayQuestion();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function backToReading() {
+            document.getElementById('questionSection').classList.add('hidden');
+            document.getElementById('readingSection').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function displayQuestion() {
+            const q = questionsData[currentQuestionIndex];
+            const progress = ((currentQuestionIndex + 1) / questionsData.length) * 100;
+
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('progressText').textContent = 
+                `Question ${currentQuestionIndex + 1} of ${questionsData.length}`;
+            document.getElementById('questionText').textContent = q.question;
+            document.getElementById('feedback').classList.remove('show');
+
+            const contentDiv = document.getElementById('questionContent');
+            contentDiv.innerHTML = '';
+
+            if (q.type === 'multiple-choice' || q.type === 'true-false') {
+                const optionsDiv = document.createElement('div');
+                optionsDiv.className = 'options';
+                q.options.forEach((option, index) => {
+                    const optionDiv = document.createElement('div');
+                    optionDiv.className = 'option';
+                    if (userAnswers[currentQuestionIndex] === index) {
+                        optionDiv.classList.add('selected');
+                    }
+                    optionDiv.textContent = option;
+                    optionDiv.onclick = () => selectOption(index);
+                    optionsDiv.appendChild(optionDiv);
+                });
+                contentDiv.appendChild(optionsDiv);
+            } else if (q.type === 'short-answer') {
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.className = 'short-answer';
+                input.placeholder = 'Type your answer here...';
+                input.value = userAnswers[currentQuestionIndex] || '';
+                input.oninput = (e) => { userAnswers[currentQuestionIndex] = e.target.value; };
+                contentDiv.appendChild(input);
+            } else if (q.type === 'alphabetical') {
+                const container = document.createElement('div');
+                container.className = 'alphabetical-container';
+                container.innerHTML = '<p style="margin-bottom: 15px; font-weight: 600;">Drag or type these words in alphabetical order (or type your answer below):</p>';
+                
+                q.words.forEach(word => {
+                    const wordDiv = document.createElement('div');
+                    wordDiv.className = 'word-item';
+                    wordDiv.textContent = word;
+                    container.appendChild(wordDiv);
+                });
+
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.className = 'short-answer';
+                input.placeholder = 'Type the words in alphabetical order, separated by commas...';
+                input.value = userAnswers[currentQuestionIndex] || '';
+                input.oninput = (e) => { userAnswers[currentQuestionIndex] = e.target.value; };
+                
+                contentDiv.appendChild(container);
+                contentDiv.appendChild(input);
+            }
+
+            updateNavButtons();
+        }
+
+        function selectOption(index) {
+            userAnswers[currentQuestionIndex] = index;
+            const options = document.querySelectorAll('.option');
+            options.forEach(opt => opt.classList.remove('selected'));
+            options[index].classList.add('selected');
+        }
+
+        function updateNavButtons() {
+            const navDiv = document.getElementById('navButtons');
+            navDiv.innerHTML = '';
+
+            const checkBtn = document.createElement('button');
+            checkBtn.className = 'btn btn-check';
+            checkBtn.textContent = 'Check Answer ✓';
+            checkBtn.onclick = checkCurrentAnswer;
+            navDiv.appendChild(checkBtn);
+
+            if (currentQuestionIndex < questionsData.length - 1) {
+                const nextBtn = document.createElement('button');
+                nextBtn.className = 'btn btn-next';
+                nextBtn.textContent = 'Next Question →';
+                nextBtn.onclick = nextQuestion;
+                navDiv.appendChild(nextBtn);
+            } else {
+                const finishBtn = document.createElement('button');
+                finishBtn.className = 'btn btn-next';
+                finishBtn.textContent = 'Finish Test 🎉';
+                finishBtn.onclick = showResults;
+                navDiv.appendChild(finishBtn);
+            }
+        }
+
+        function checkCurrentAnswer() {
+            const q = questionsData[currentQuestionIndex];
+            const feedbackDiv = document.getElementById('feedback');
+            feedbackDiv.classList.remove('show', 'correct', 'incorrect');
+
+            if (q.type === 'multiple-choice' || q.type === 'true-false') {
+                const options = document.querySelectorAll('.option');
+                options.forEach(opt => opt.classList.remove('correct', 'incorrect'));
+
+                if (userAnswers[currentQuestionIndex] !== null && userAnswers[currentQuestionIndex] !== undefined) {
+                    options[q.correct].classList.add('correct');
+                    
+                    if (userAnswers[currentQuestionIndex] === q.correct) {
+                        feedbackDiv.innerHTML = '✓ Correct! Well done.';
+                        feedbackDiv.classList.add('show', 'correct');
+                    } else {
+                        options[userAnswers[currentQuestionIndex]].classList.add('incorrect');
+                        feedbackDiv.innerHTML = `✗ Not quite right. ${q.explanation || 'The correct answer is: ' + q.options[q.correct]}`;
+                        feedbackDiv.classList.add('show', 'incorrect');
+                    }
+                } else {
+                    feedbackDiv.innerHTML = '⚠️ Please select an answer first.';
+                    feedbackDiv.classList.add('show', 'incorrect');
+                }
+            } else if (q.type === 'short-answer') {
+                const userAnswer = (userAnswers[currentQuestionIndex] || '').toLowerCase().trim();
+                const isCorrect = userAnswer && q.keywords.some(keyword => userAnswer.includes(keyword.toLowerCase()));
+
+                if (isCorrect) {
+                    feedbackDiv.innerHTML = '✓ Correct! Well done.';
+                    feedbackDiv.classList.add('show', 'correct');
+                } else if (userAnswer) {
+                    feedbackDiv.innerHTML = `✗ Not quite. A good answer includes: ${q.answer}`;
+                    feedbackDiv.classList.add('show', 'incorrect');
+                } else {
+                    feedbackDiv.innerHTML = '⚠️ Please type an answer first.';
+                    feedbackDiv.classList.add('show', 'incorrect');
+                }
+            } else if (q.type === 'alphabetical') {
+                const userAnswer = (userAnswers[currentQuestionIndex] || '').toLowerCase().trim();
+                const userWords = userAnswer.split(',').map(w => w.trim()).filter(w => w);
+                const correctWords = q.correct.map(w => w.toLowerCase());
+                
+                const isCorrect = userWords.length === correctWords.length && 
+                    userWords.every((word, index) => word === correctWords[index]);
+
+                if (isCorrect) {
+                    feedbackDiv.innerHTML = '✓ Correct! Well done. The words are in alphabetical order.';
+                    feedbackDiv.classList.add('show', 'correct');
+                } else if (userWords.length > 0) {
+                    feedbackDiv.innerHTML = `✗ Not quite. ${q.explanation}`;
+                    feedbackDiv.classList.add('show', 'incorrect');
+                } else {
+                    feedbackDiv.innerHTML = '⚠️ Please type the words in alphabetical order, separated by commas.';
+                    feedbackDiv.classList.add('show', 'incorrect');
+                }
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < questionsData.length - 1) {
+                currentQuestionIndex++;
+                displayQuestion();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function showResults() {
+            let correct = 0;
+
+            questionsData.forEach((q, index) => {
+                if (q.type === 'multiple-choice' || q.type === 'true-false') {
+                    if (userAnswers[index] === q.correct) {
+                        correct++;
+                    }
+                } else if (q.type === 'short-answer') {
+                    const userAnswer = (userAnswers[index] || '').toLowerCase().trim();
+                    if (userAnswer && q.keywords.some(keyword => userAnswer.includes(keyword.toLowerCase()))) {
+                        correct++;
+                    }
+                } else if (q.type === 'alphabetical') {
+                    const userAnswer = (userAnswers[index] || '').toLowerCase().trim();
+                    const userWords = userAnswer.split(',').map(w => w.trim()).filter(w => w);
+                    const correctWords = q.correct.map(w => w.toLowerCase());
+                    
+                    if (userWords.length === correctWords.length && 
+                        userWords.every((word, idx) => word === correctWords[idx])) {
+                        correct++;
+                    }
+                }
+            });
+
+            const percentage = Math.round((correct / questionsData.length) * 100);
+
+            document.getElementById('questionSection').classList.add('hidden');
+            document.getElementById('resultsSection').classList.remove('hidden');
+
+            let emoji = '';
+            let message = '';
+
+            if (percentage >= 90) {
+                emoji = '🏆';
+                message = 'Outstanding! You have excellent reading comprehension skills. You understood the text very well and answered nearly all questions correctly. Well done!';
+            } else if (percentage >= 75) {
+                emoji = '🌟';
+                message = 'Great work! You understood most of the text and answered the majority of questions correctly. Keep practicing and you\'ll achieve even better results!';
+            } else if (percentage >= 60) {
+                emoji = '👍';
+                message = 'Good effort! You understood much of the text. Review the questions you found difficult and read the passage again to improve your understanding.';
+            } else if (percentage >= 50) {
+                emoji = '📚';
+                message = 'Not bad! You\'re making progress. Try reading the passage more carefully and take your time with each question. Look for key words that match the questions.';
+            } else {
+                emoji = '💪';
+                message = 'Keep trying! Reading comprehension takes practice. Read the passage again slowly, and try to find the answers in the text. Don\'t give up – you\'ll improve with practice!';
+            }
+
+            document.getElementById('resultsTitle').textContent = `Your Results ${emoji}`;
+            document.getElementById('scoreDisplay').textContent = `${correct}/${questionsData.length} (${percentage}%)`;
+            document.getElementById('performanceMessage').textContent = message;
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function restart() {
+            currentLevel = '';
+            currentQuestionIndex = 0;
+            userAnswers = [];
+            questionsData = [];
+
+            document.getElementById('resultsSection').classList.add('hidden');
+            document.getElementById('levelSelect').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
